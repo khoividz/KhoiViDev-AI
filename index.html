@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhoiViDev AI - Trợ lý viết code chuyên nghiệp</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">KhoiViDev AI</span>
+                        <span class="logo-subtitle">Trợ lý code chuyên nghiệp</span>
+                    </div>
+                </div>
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i> Chat mới
+                </button>
+            </div>
+            
+            <!-- Admin Info Section -->
+            <div class="admin-info">
+                <h3><i class="fas fa-user-tie"></i> Admin Contact</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-zalo"></i>
+                        <span>Zalo: 0347452753</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook"></i>
+                        <span>Facebook: khoivicoder</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-tiktok"></i>
+                        <span>TikTok: @khoivi2202</span>
+                    </div>
+                </div>
+                <div class="specialty">
+                    <h4><i class="fas fa-star"></i> Sở trường:</h4>
+                    <div class="specialty-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Full Stack</span>
+                    </div>
+                    <p class="motto">"Cân mọi loại code - Giải quyết mọi vấn đề"</p>
+                </div>
+            </div>
+            
+            <div class="api-key-section">
+                <div class="api-key-toggle" id="apiKeyToggle">
+                    <i class="fas fa-key"></i>
+                    <span>Cài đặt API Key</span>
+                    <i class="fas fa-chevron-down" id="apiKeyArrow"></i>
+                </div>
+                <div class="api-key-form" id="apiKeyForm">
+                    <div class="form-group">
+                        <label for="geminiApiKey">
+                            <i class="fas fa-key"></i> Google Gemini API Key
+                        </label>
+                        <div class="input-with-toggle">
+                            <input 
+                                type="password" 
+                                id="geminiApiKey" 
+                                placeholder="Nhập API key của bạn..."
+                                value=""
+                            >
+                            <button type="button" class="toggle-visibility" id="toggleVisibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <small class="form-text">
+                            API key được lưu cục bộ trên trình duyệt của bạn. 
+                            <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" class="api-link">
+                                Lấy API key từ Google AI Studio
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="geminiModel">Mô hình Gemini:</label>
+                        <select id="geminiModel">
+                            <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                            <option value="gemini-1.5-flash" selected>Gemini 1.5 Flash (Nhanh)</option>
+                            <option value="gemini-pro">Gemini Pro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="codingStyle">Phong cách code:</label>
+                        <select id="codingStyle">
+                            <option value="clean">Clean Code</option>
+                            <option value="optimized" selected>Tối ưu hiệu năng</option>
+                            <option value="minimal">Code ngắn gọn</option>
+                            <option value="detailed">Chi tiết + Comment</option>
+                            <option value="production">Production Ready</option>
+                        </select>
+                    </div>
+                    <button class="save-api-btn" id="saveApiBtn">
+                        <i class="fas fa-save"></i> Lưu cài đặt
+                    </button>
+                    <div class="api-status" id="apiStatus">
+                        <i class="fas fa-circle"></i>
+                        <span>Chưa có API key</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-history" id="chatHistory">
+                <div class="history-title">Lịch sử chat</div>
+                <div class="history-list" id="historyList">
+                    <!-- Các cuộc trò chuyện sẽ được thêm ở đây -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="footer-info">
+                    <p>© 2024 KhoiViDev AI</p>
+                    <p class="version">Version 2.0</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <div class="header-logo">
+                        <i class="fas fa-code"></i>
+                        <h1>KhoiViDev AI</h1>
+                    </div>
+                    <div class="header-tagline">
+                        <span class="tagline">Trợ lý code chuyên nghiệp</span>
+                        <div class="status">
+                            <span class="status-dot" id="connectionStatus"></span>
+                            <span id="statusText">Sẵn sàng viết code</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" id="themeToggle" title="Đổi theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="header-btn" id="codeFormatBtn" title="Format code">
+                        <i class="fas fa-indent"></i>
+                    </button>
+                    <button class="header-btn" id="clearChatBtn" title="Xóa chat">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="header-btn" id="exportChatBtn" title="Xuất chat">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages Container -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <div class="welcome-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h2>👨‍💻 Chào mừng đến với KhoiViDev AI!</h2>
+                    <p class="intro-text">
+                        Tôi là trợ lý AI chuyên về lập trình, được phát triển bởi <strong>KhoiViDev</strong>. 
+                        Tôi có thể giúp bạn viết, debug, và tối ưu code trong nhiều ngôn ngữ và framework khác nhau.
+                    </p>
+                    
+                    <div class="features">
+                        <h3><i class="fas fa-bolt"></i> Sở trường của tôi:</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <i class="fab fa-js-square"></i>
+                                <h4>JavaScript/TypeScript</h4>
+                                <p>Frontend, Backend, Full Stack</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fab fa-python"></i>
+                                <h4>Python</h4>
+                                <p>AI/ML, Automation, Web</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-server"></i>
+                                <h4>Backend</h4>
+                                <p>Node.js, Express, Database</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-mobile-alt"></i>
+                                <h4>Frontend</h4>
+                                <p>React, Vue, CSS, Responsive</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-start">
+                        <h3><i class="fas fa-rocket"></i> Bắt đầu nhanh:</h3>
+                        <div class="suggestions">
+                            <button class="suggestion-btn" data-prompt="Viết hàm JavaScript để validate email">
+                                <i class="fab fa-js"></i> Validate Email
+                            </button>
+                            <button class="suggestion-btn" data-prompt="Tạo API endpoint với Node.js và Express">
+                                <i class="fab fa-node-js"></i> API Express
+                            </button>
+                            <button class="suggestion-btn" data-prompt="Viết component React với TypeScript">
+                                <i class="fab fa-react"></i> React + TS
+                            </button>
+                            <button class="suggestion-btn" data-prompt="Tạo responsive navbar với HTML/CSS">
+                                <i class="fab fa-html5"></i> Navbar CSS
+                            </button>
+                            <button class="suggestion-btn" data-prompt="Viết script Python để crawl dữ liệu web">
+                                <i class="fab fa-python"></i> Web Scraping
+                            </button>
+                            <button class="suggestion-btn" data-prompt="Tạo database schema cho ứng dụng e-commerce">
+                                <i class="fas fa-database"></i> Database Design
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3><i class="fas fa-info-circle"></i> Hướng dẫn:</h3>
+                        <ol>
+                            <li>Nhập Google Gemini API Key của bạn trong sidebar</li>
+                            <li>Chọn phong cách code yêu thích</li>
+                            <li>Bắt đầu hỏi về code hoặc chọn mẫu có sẵn</li>
+                            <li>Sử dụng nút "Format code" để làm đẹp code</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Chat messages will be appended here -->
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-header">
+                    <div class="language-selector">
+                        <select id="codeLanguage">
+                            <option value="">Ngôn ngữ mặc định</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="typescript">TypeScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="php">PHP</option>
+                            <option value="html">HTML/CSS</option>
+                            <option value="sql">SQL</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                        </select>
+                    </div>
+                    <div class="input-tools">
+                        <button class="tool-btn" id="insertCodeBtn" title="Chèn block code">
+                            <i class="fas fa-code"></i>
+                        </button>
+                        <button class="tool-btn" id="explainCodeBtn" title="Giải thích code">
+                            <i class="fas fa-question-circle"></i>
+                        </button>
+                        <button class="tool-btn" id="optimizeCodeBtn" title="Tối ưu code">
+                            <i class="fas fa-bolt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Nhập yêu cầu code của bạn... (Ví dụ: 'Viết hàm sort array', 'Fix bug...', 'Giải thích code...')"
+                        rows="1"
+                        disabled
+                    ></textarea>
+                    <div class="input-buttons">
+                        <button id="voiceButton" class="icon-btn" title="Ghi âm">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="sendButton" class="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i> Gửi
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer">
+                    <div class="disclaimer">
+                        <i class="fas fa-shield-alt"></i>
+                        API key được lưu cục bộ. Code được tạo bởi Google Gemini AI.
+                    </div>
+                    <div class="shortcuts">
+                        <kbd>Enter</kbd> Gửi • 
+                        <kbd>Shift + Enter</kbd> Xuống dòng • 
+                        <kbd>Ctrl + /</kbd> Comment code
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner-overlay" id="loadingSpinner">
+        <div class="spinner">
+            <div class="spinner-circle"></div>
+            <p>KhoiViDev AI đang viết code...</p>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Xuất code</h3>
+                <button class="close-btn" id="closeExportBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <button class="export-option-btn" id="exportTxtBtn">
+                        <i class="fas fa-file-code"></i>
+                        <span>Xuất file code (.txt)</span>
+                    </button>
+                    <button class="export-option-btn" id="exportJsonBtn">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Xuất toàn bộ project</span>
+                    </button>
+                    <button class="export-option-btn" id="exportMarkdownBtn">
+                        <i class="fab fa-markdown"></i>
+                        <span>Documentation (MD)</span>
+                    </button>
+                </div>
+                <div class="export-preview">
+                    <h4><i class="fas fa-eye"></i> Xem trước code:</h4>
+                    <pre id="exportPreview"><code class="javascript">// Code sẽ hiển thị ở đây</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Insert Modal -->
+    <div class="modal" id="codeInsertModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-code"></i> Chèn code mẫu</h3>
+                <button class="close-btn" id="closeCodeInsertBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="code-templates">
+                    <div class="template-category">
+                        <h4><i class="fab fa-js"></i> JavaScript</h4>
+                        <button class="template-btn" data-template="js-function">
+                            Function cơ bản
+                        </button>
+                        <button class="template-btn" data-template="js-class">
+                            ES6 Class
+                        </button>
+                        <button class="template-btn" data-template="js-promise">
+                            Promise/Async
+                        </button>
+                    </div>
+                    <div class="template-category">
+                        <h4><i class="fab fa-python"></i> Python</h4>
+                        <button class="template-btn" data-template="py-function">
+                            Hàm Python
+                        </button>
+                        <button class="template-btn" data-template="py-class">
+                            Python Class
+                        </button>
+                        <button class="template-btn" data-template="py-api">
+                            FastAPI Endpoint
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
